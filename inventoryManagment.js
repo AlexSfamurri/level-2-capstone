@@ -1,7 +1,7 @@
 class InventoryItem{
-    constructor(name, price, description, location){
+    constructor(name="", price=0, description="", location=""){
         this.name = name;
-        this.price = price;
+        this.price = price.toFixed(2);
         this.description = description;
         this.location = location;
     }
@@ -64,6 +64,18 @@ class InventoryList{
         }else{
             console.log("Item not found")
         }
+    }
+    checkStock(itemName){
+        let found = false;
+        this.listOfItems.forEach(item=>{
+            if(item.getName() === itemName){
+                found = true;
+            }
+        });
+        return found;
+    }
+    getCount(itemName){
+        return this.inventory[itemName];
     }
 }
 
