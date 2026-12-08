@@ -3,9 +3,45 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Smurfy's Magical Forest & Games</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     </head>
     <body>
-        
+        <header class="bg-mist-800 text-blue-400">
+            <h1 class="text-4xl">Smurfy's Magical Forest & Games</h1>
+            <nav>
+                <a href="#products" class="px-4 py-1 hover:text-blue-600">Products</a>
+                <a href="#hours" class="px-4 py-1 hover:text-blue-600">Hours</a>
+                <a href="#location" class="px-4 py-1 hover:text-blue-600">Location</a>
+                <a href="#hero" class="px-4 py-1 hover:text-blue-600">About Us</a>
+                <a href="#chat" class="px-4 py-1 rounded-md hover:text-blue-600">Chat</a>
+            </nav>
+        </header>
+        <main class="bg-stone-800 text-blue-400">
+            <section id="products">
+                <label for="products">Products</label>
+                <div id="search-div" class="">
+                    <label for="search-input">Search our inventory</label>
+                    <input id="search-input" type="text" placeholder="Enter item name here" class="bg-neutral-50 text-blue-800">
+                    <button id="search-btn">Search</button>
+                </div>
+                <p id="status-read-out"></p>
+                <ul id="result-list"></ul>
+            </section>
+            <section id="chat">
+                <label for="chat">Chat</label>
+            </section>
+        </main>
+        <footer class="bg-olive-800 text-blue-400">
+            <section id="hours">
+                <label for="hours">Hours</label>
+            </section>
+            <section id="location">
+                <label for="location">Location</label>
+            </section>
+            <section id="hero">
+                <label for="hero">About Us</label>
+            </section>
+        </footer>
     </body>
 </html>
