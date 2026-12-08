@@ -8,7 +8,7 @@
     </head>
     <body>
         <header class="bg-mist-800 text-blue-400">
-            <h1 class="text-4xl">Smurfy's Magical Forest & Games</h1>
+            <h1 class="text-4xl">Smurfy's Magical Oddities</h1>
             <nav>
                 <a href="#products" class="px-4 py-1 hover:text-blue-600">Products</a>
                 <a href="#hours" class="px-4 py-1 hover:text-blue-600">Hours</a>
@@ -19,29 +19,40 @@
         </header>
         <main class="bg-stone-800 text-blue-400">
             <section id="products">
-                <label for="products">Products</label>
+                <label for="products" class="text-3xl">Products</label>
                 <div id="search-div" class="">
-                    <label for="search-input">Search our inventory</label>
+                    <label for="search-input" class="text-2xl">Search our inventory</label>
                     <input id="search-input" type="text" placeholder="Enter item name here" class="bg-neutral-50 text-blue-800">
-                    <button id="search-btn">Search</button>
+                    <button id="search-btn" class="btn ">Search</button>
                 </div>
                 <p id="status-read-out"></p>
                 <ul id="result-list"></ul>
             </section>
             <section id="chat">
-                <label for="chat">Chat</label>
+                <label for="chat" class="text-3xl">Chat</label>
             </section>
         </main>
         <footer class="bg-olive-800 text-blue-400">
             <section id="hours">
-                <label for="hours">Hours</label>
+                <label for="hours" class="text-3xl">Hours</label>
+                <ul>
+                    <li>
+                        M-F: 12:00pm - 10:30pm
+                    </li>
+                    <li>
+                        Saturday & Sunday: 12:00pm - 2:30am
+                    </li>
+                </ul>
             </section>
             <section id="location">
-                <label for="location">Location</label>
+                <label for="location" class="text-3xl">Location</label>
             </section>
             <section id="hero">
-                <label for="hero">About Us</label>
+                <label for="hero" class="text-3xl">About Us</label>
             </section>
         </footer>
+        <script src="./script.js" type="module" defer></script>
+        <script src="./inventoryManagment.js" type="module" defer></script>
+        <script src="./fauxDataBase.js" type="module" defer></script>
     </body>
 </html>
