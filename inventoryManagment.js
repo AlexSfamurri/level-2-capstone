@@ -56,6 +56,7 @@ class InventoryList{
     }
     pullItem(itemName){
         if(this.inventory[itemName]){
+            console.log("item pulled")
             const item = this.listOfItems.filter(itemInList=>{
                 return itemInList.getName() === itemName;
             })[0];
@@ -63,12 +64,13 @@ class InventoryList{
             return item;
         }else{
             console.log("Item not found")
+            return;
         }
     }
     checkStock(itemName){
         let found = false;
         this.listOfItems.forEach(item=>{
-            if(item.getName() === itemName){
+            if(item.getName().toLowerCase() === itemName.toLowerCase()){
                 found = true;
             }
         });
