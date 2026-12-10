@@ -1,15 +1,16 @@
 import {storedItems} from "./fauxDataBase.js";
 
-const searchInput = document.getElementById("search-input");
-const searchBtn = document.getElementById("search-btn");
-const statusReadOut = document.getElementById("status-read-out");
 const resultList = document.getElementById("result-list");
 const askBtn = document.getElementById("ask-btn");
 const messagesArea = document.getElementById("messages");
 const status = document.getElementById("status");
 const chatInput = document.getElementById("chat-input");
-
-const cart = [];
+const cartBtn = document.getElementById("cart-btn");
+const cartLabel = document.getElementById("cart-label");
+const cartListEl = document.getElementById("cart-list");
+const cartTotal = document.getElementById("order-total");
+const cartConfirmation = document.getElementById("order-confirmation");
+let cart = [];
 
 const inventoryInfo = storedItems.getFullInventory().listOfItems.reduce((previousItem, currentItem)=>{
     return previousItem += ` ${currentItem.getName()} costs $${currentItem.getPrice()} its description is ${currentItem.getDescription()} and it is located in the store at ${currentItem.getLocation()} there are currently ${storedItems.getCount(currentItem.getName())} in stock`
@@ -17,7 +18,7 @@ const inventoryInfo = storedItems.getFullInventory().listOfItems.reduce((previou
 
 const url = "https://proxy-key-548m.onrender.com/chat";
 
-const systemString = `You are an overly friendly occult trinket seller who sells cursed objects. Only answer in 3 to 5 sentences or less. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am.`
+const systemString = `You are an overly friendly occult trinket seller who sells cursed objects. Only answer in 3 to 5 sentences or less. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am. Politely decline off-topic questions (e.g., coding help, trivia, math) and redirect back to your store.`
 
 
 storedItems.getFullInventory().listOfItems.forEach(item=>{
@@ -42,12 +43,14 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
             cart.push(
             storedItems.pullItem(name)
             );
+            cartBtn.textContent = `Cart(${cart.length})`
         }
         
         console.log(cart)
         listItem.textContent = ""
         listItem.textContent = `${name}, ${description}, costs $${price}, ${storedItems.getFullInventory().inventory[name]} on hand, located ${location}`;
         listItem.appendChild(addToCartBtn);
+        listItem.appendChild(hr);
     });
 
 
@@ -59,25 +62,6 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
 })
 
 
-function search(){
-    resultList.textContent = ""
-    
-    const searchTerm = searchInput.value;
-    
-    if(storedItems.checkStock(searchTerm)){
-        const foundItem = storedItems.pullItem(searchTerm);
-        storedItems.addToInventory(foundItem);
-        console.log(foundItem)
-        
-        const resultString = `${foundItem.getName()}, described to be ${foundItem.getDescription()}, costs $${foundItem.getPrice()}. We have ${storedItems.getCount(foundItem.getName())} left in stock and should be found in ${foundItem.getLocation()}`;
-        
-        resultList.textContent = resultString;
-        return;
-    }
-    
-}
-
-searchBtn.addEventListener("click", search);
 
 function addMessage(who, text){
     const bubbble = document.createElement("p");
@@ -125,4 +109,41 @@ async function chat() {
     }
 }
 
+function cartClicked(){
+    cartLabel.textContent = `Your cart currently has the following ${cart.length} item(s)`;
+    cartLabel.className = "text-4xl"
+    let total = 0;
+    cart.forEach((item)=>{
+        const listItem = document.createElement("li");
+        listItem.textContent = `${item.getName()} costs $${item.getPrice()}`;
+        total = (Number(total) + Number(item.getPrice())).toFixed(2);
+        listItem.className = "p-4"
+
+        const hr = document.createElement("hr");
+        listItem.appendChild(hr);
+        cartListEl.appendChild(listItem);
+    });
+    cartTotal.textContent = `$${total}`;
+    cartConfirmation.textContent = `Click here to reserve these items for the next 2 days for you to come down and pick them up`;
+    cartConfirmation.className = "flex justify-self-end py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black";
+}
+
+function cartReserved(){
+    console.log(cart);
+    cartLabel.textContent = "";
+    cartTotal.textContent = "";
+    while(cartListEl.hasChildNodes()){
+        cartListEl.removeChild(cartListEl.firstChild);
+    }
+    cartTotal.textContent = "";
+    cartConfirmation.textContent = "";
+    cart = [];
+    cartBtn.textContent = ""
+}
+
+
 askBtn.addEventListener("click", chat);
+
+cartBtn.addEventListener("click", cartClicked)
+
+cartConfirmation.addEventListener("click", cartReserved);

@@ -17,15 +17,17 @@
                 <a href="#chat" class="px-4 py-1 rounded-md hover:text-blue-600">Chat</a>
             </nav>
             <!-- add cart here -->
+            <p id="cart-btn" class="flex justify-self-end py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black"></p>
         </header>
         <main class="bg-stone-800 text-blue-400">
+            <section id="cart-display">
+                <label for="cart-display" id="cart-label"></label>
+                <ul id="cart-list"></ul>
+                <p id="order-total"></p>
+                <p id="order-confirmation"></p>
+            </section>
             <section id="products">
                 <label for="products" class="text-3xl p-2">Products</label>
-                <div id="search-div" class="">
-                    <label for="search-input" class="text-2xl p-3">Search our inventory</label>
-                    <input id="search-input" type="text" placeholder="Enter item name here" class="bg-neutral-50 text-blue-800 p-3">
-                    <button id="search-btn" class="btn p-3 bg-red-600 hover:bg-red-400">Search</button>
-                </div>
                 <p id="status-read-out"></p>
                 <ul id="result-list"></ul>
             </section>
@@ -35,7 +37,7 @@
                 <div id="status"></div>
                 <input type="text" id="chat-input" placeholder="Hey, is that a Monkey Palm?" class="bg-white p-3">
                 <label for="chat-input" class="p-3">Ask Chat</label>
-                <button id="ask-btn" class="bg-red-600 hover:bg-red-400 p-3">Ask</button>
+                <button id="ask-btn" class="py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black">Ask</button>
             </section>
         </main>
         <footer class="bg-olive-800 text-blue-400">
