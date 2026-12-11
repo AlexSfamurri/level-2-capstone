@@ -167,7 +167,7 @@ function cartReserved(){
     console.log(cart);
     const nameSubmit = document.getElementById("name-submission");
     // console.log(nameSubmit)
-    const reservation = {name: nameSubmit.value, reservedItems: reservedItems};
+    
     cartLabel.textContent = "";
     cartTotal.textContent = "";
     
@@ -176,16 +176,20 @@ function cartReserved(){
     }
     cart.forEach(item=>{
         reservedItems.addToInventory(item);
-    })
+    });
+    const reservation = {name: nameSubmit.value, reservedItems: reservedItems};
     while(cartConfirmation.hasChildNodes()){
         cartConfirmation.removeChild(cartConfirmation.firstChild);
     }
     cartTotal.textContent = "";
     cartConfirmation.textContent = "";
     cart = [];
-    cartBtn.textContent = ""
+    cartBtn.textContent = "";
+
+    
     nameSubmit.remove();
     //ready to be sent where ever
+    
     const reservationJSON = JSON.stringify(reservation);
     console.log(reservationJSON);
 
