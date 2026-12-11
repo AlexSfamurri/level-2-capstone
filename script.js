@@ -18,7 +18,7 @@ const inventoryInfo = storedItems.getFullInventory().listOfItems.reduce((previou
 
 const url = "https://proxy-key-548m.onrender.com/chat";
 
-const systemString = `You are an overly friendly occult trinket seller who sells cursed objects. Only answer in 3 to 5 sentences or less. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am. Politely decline off-topic questions (e.g., coding help, trivia, math) and redirect back to your store.`
+const systemString = `You are an overly friendly occult trinket seller who sells cursed objects. Only answer in 3 to 6 sentences. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am. About our store: Our doors first opened day one of lockdown during the pandemic and we have been spreading misfortune and curses since then. We are a occult oddities store, priding ourselves in selling cursed items. Some of our customers believe in these curses and other, less fortunate, customers don't believe, at first. Each of our items are carefully selected, hand picked as some would say. So come on down and browse our haunted wares and bring a little spooky into your life. We are located at 666 Terrace St, New Orleans, LA 70121. Politely decline off-topic questions (e.g., coding help, trivia, math) and redirect back to your store.`
 
 
 storedItems.getFullInventory().listOfItems.forEach(item=>{
@@ -26,9 +26,15 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     const addToCartBtn = document.createElement("button");
     const hr = document.createElement("hr");
 
-    const div = document.createElement("div");
+    // const div = document.createElement("div");
 
-    const img = document.createElement("img");
+    const imgage = document.createElement("img");
+
+    const imgSrc = item.getImgSrc();
+    imgage.src = imgSrc;
+    console.log(imgSrc)
+    
+
 
     addToCartBtn.textContent = "Add to cart";
     //need to make this look better than it does
@@ -41,10 +47,8 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     listItem.textContent = itemString;
 
     listItem.className = "p-4"
-    const imgSrc = item.getImgSrc();
-    img.src = imgSrc;
-    console.log(imgSrc)
-    img.alt = description;
+    
+    imgage.alt = description;
 
     addToCartBtn.className = "flex justify-self-end py-4 m-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black";
     addToCartBtn.addEventListener("click",()=>{
@@ -59,12 +63,12 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
         listItem.textContent = ""
         listItem.textContent = `${name}, ${description}, costs $${price}, ${storedItems.getFullInventory().inventory[name]} on hand, located ${location}`;
         
-        div.appendChild(img);
-        div.appendChild(addToCartBtn);
-        // listItem.appendChild(img);
+        // div.appendChild(img);
+        // div.appendChild(addToCartBtn);
+        listItem.appendChild(imgage);
         
-        // listItem.appendChild(addToCartBtn);
-        listItem.appendChild(div);
+        listItem.appendChild(addToCartBtn);
+        // listItem.appendChild(div);
         listItem.appendChild(hr);
     });
 

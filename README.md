@@ -1,1 +1,1 @@
-# level-2-capstone
+# Smurfy's Magical Oddities
