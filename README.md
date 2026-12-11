@@ -114,3 +114,12 @@ The InventoryItem class is used to keep each item's relivant information held to
 
 ## Order Total
 Each item has a corresponding add to cart button. Once there is an item in the cart, the cart button will appear in the top right with the number of items in your cart in the (). Once the cart button is clicked you will be displayed your order list with total and an input field to add your name to the reservation with another button you can click to "reserve" the items so you can pick them up from the store. 
+
+## Author
+Alex Sfamurri alex.sfamurri.504@gmail.com
+
+## Built With
+* HTML
+* JS
+* Tailwind
+* Gemeni(AI agent)
