@@ -1,4 +1,4 @@
-import {storedItems} from "./fauxDataBase.js";
+import {storedItems, reservedItems} from "./fauxDataBase.js";
 
 const resultList = document.getElementById("result-list");
 const askBtn = document.getElementById("ask-btn");
@@ -10,15 +10,15 @@ const cartLabel = document.getElementById("cart-label");
 const cartListEl = document.getElementById("cart-list");
 const cartTotal = document.getElementById("order-total");
 const cartConfirmation = document.getElementById("order-confirmation");
+
+const nameSubmitContainer = document.getElementById("rmInput");
 let cart = [];
 
-const inventoryInfo = storedItems.getFullInventory().listOfItems.reduce((previousItem, currentItem)=>{
-    return previousItem += ` ${currentItem.getName()} costs $${currentItem.getPrice()} its description is ${currentItem.getDescription()} and it is located in the store at ${currentItem.getLocation()} there are currently ${storedItems.getCount(currentItem.getName())} in stock`
-},"")
+
 
 const url = "https://proxy-key-548m.onrender.com/chat";
 
-const systemString = `You are an overly friendly occult trinket seller who sells cursed objects. Only answer in 3 to 6 sentences. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am. About our store: Our doors first opened day one of lockdown during the pandemic and we have been spreading misfortune and curses since then. We are a occult oddities store, priding ourselves in selling cursed items. Some of our customers believe in these curses and other, less fortunate, customers don't believe, at first. Each of our items are carefully selected, hand picked as some would say. So come on down and browse our haunted wares and bring a little spooky into your life. We are located at 666 Terrace St, New Orleans, LA 70121. Politely decline off-topic questions (e.g., coding help, trivia, math) and redirect back to your store.`
+
 
 
 storedItems.getFullInventory().listOfItems.forEach(item=>{
@@ -26,14 +26,14 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     const addToCartBtn = document.createElement("button");
     const hr = document.createElement("hr");
 
-    // const div = document.createElement("div");
+    
 
     const img = document.createElement("img");
 
     const imgSrc = item.getImgSrc();
     img.src = imgSrc;
     
-    img.className = "w-48"
+    img.className = "w-48 rounded-2xl"
     
 
 
@@ -64,12 +64,10 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
         listItem.textContent = ""
         listItem.textContent = `${name}, ${description}, costs $${price}, ${storedItems.getFullInventory().inventory[name]} on hand, located ${location}`;
         
-        // div.appendChild(img);
-        // div.appendChild(addToCartBtn);
         
-        
+        listItem.appendChild(img);
         listItem.appendChild(addToCartBtn);
-        // listItem.appendChild(div);
+        
         listItem.appendChild(hr);
     });
 
@@ -99,6 +97,11 @@ async function chat() {
     try{
         const question = chatInput.value;
         status.textContent = "";
+        const inventoryInfo = storedItems.getFullInventory().listOfItems.reduce((previousItem, currentItem)=>{
+            return previousItem += ` ${currentItem.getName()} costs $${currentItem.getPrice()} its description is ${currentItem.getDescription()} and it is located in the store at ${currentItem.getLocation()} there are currently ${storedItems.getCount(currentItem.getName())} in stock`
+        },"");
+
+        const systemString = `You are an overly friendly occult trinket seller named Smurfy who sells cursed objects. Only answer in 3 to 6 sentences. Only respond to things related to the store Smurfy's Magical Oddities. The inventory information is the following ${inventoryInfo}. Do not offer discounts or price changes. Store's hours of operation are M-F: 12:00pm - 10:30pm and Saturday & Sunday: 12:00pm - 2:30am. About our store: Our doors first opened day one of lockdown during the pandemic and we have been spreading misfortune and curses since then. We are a occult oddities store, priding ourselves in selling cursed items. Some of our customers believe in these curses and other, less fortunate, customers don't believe, at first. Each of our items are carefully selected, hand picked as some would say. So come on down and browse our haunted wares and bring a little spooky into your life. We are located at 666 Terrace St, New Orleans, LA 70121. Politely decline off-topic questions (e.g., coding help, trivia, math) and redirect back to your store. If there are 0 items then we are out of that item.`
 
         if(question === ""){
             status.textContent = "Type a question first";
@@ -144,21 +147,48 @@ function cartClicked(){
         cartListEl.appendChild(listItem);
     });
     cartTotal.textContent = `$${total}`;
+
+
+    const nameSubmit = document.createElement("input");
+    nameSubmit.id = "name-submission";
+    nameSubmit.placeholder = "Enter Reservation Name";
+    nameSubmit.className = "bg-white flex justify-self-start"
+    nameSubmit.type = "text";
+
+    
+
     cartConfirmation.textContent = `Click here to reserve these items for the next 2 days for you to come down and pick them up`;
     cartConfirmation.className = "flex justify-self-end py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black";
+
+    nameSubmitContainer.appendChild(nameSubmit);
 }
 
 function cartReserved(){
     console.log(cart);
+    const nameSubmit = document.getElementById("name-submission");
+    // console.log(nameSubmit)
+    const reservation = {name: nameSubmit.value, reservedItems: reservedItems};
     cartLabel.textContent = "";
     cartTotal.textContent = "";
+    
     while(cartListEl.hasChildNodes()){
         cartListEl.removeChild(cartListEl.firstChild);
+    }
+    cart.forEach(item=>{
+        reservedItems.addToInventory(item);
+    })
+    while(cartConfirmation.hasChildNodes()){
+        cartConfirmation.removeChild(cartConfirmation.firstChild);
     }
     cartTotal.textContent = "";
     cartConfirmation.textContent = "";
     cart = [];
     cartBtn.textContent = ""
+    nameSubmit.remove();
+    //ready to be sent where ever
+    const reservationJSON = JSON.stringify(reservation);
+    console.log(reservationJSON);
+
 }
 
 

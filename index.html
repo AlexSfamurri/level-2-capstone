@@ -10,11 +10,11 @@
         <header class="bg-mist-800 text-blue-400">
             <h1 class="text-4xl p-2">Smurfy's Magical Oddities</h1>
             <nav>
-                <a href="#products" class="px-4 py-1 hover:text-blue-600">Products</a>
-                <a href="#hours" class="px-4 py-1 hover:text-blue-600">Hours</a>
-                <a href="#location" class="px-4 py-1 hover:text-blue-600">Location</a>
-                <a href="#hero" class="px-4 py-1 hover:text-blue-600">About Us</a>
-                <a href="#chat" class="px-4 py-1 rounded-md hover:text-blue-600">Chat</a>
+                <a href="#products" class="px-3 py-1 hover:text-blue-600">Products</a>
+                <a href="#hours" class="px-3 py-1 hover:text-blue-600">Hours</a>
+                <a href="#location" class="px-3 py-1 hover:text-blue-600">Location</a>
+                <a href="#hero" class="px-3 py-1 hover:text-blue-600">About Us</a>
+                <a href="#chat" class="px-3 py-1 rounded-md hover:text-blue-600">Chat</a>
             </nav>
             <!-- add cart here -->
             <p id="cart-btn" class="flex justify-self-end py-4 my-auto bg-red-400 hover:bg-red-600 rounded-2xl text-black"></p>
@@ -24,16 +24,20 @@
                 <label for="cart-display" id="cart-label"></label>
                 <ul id="cart-list"></ul>
                 <p id="order-total"></p>
+                <!-- <input id="name-submission" type="text"> -->
+                <div id="rmInput"></div>
                 <p id="order-confirmation"></p>
             </section>
+
             <section id="chat">
-                <label for="chat" class="text-3xl p-3">Chat</label>
+                <label for="chat" class="text-3xl p-3">Chat with Smurfy</label>
                 <div id="messages"></div>
                 <div id="status"></div>
                 <input type="text" id="chat-input" placeholder="Hey, is that a Monkey Palm?" class="bg-white p-3">
-                <label for="chat-input" class="p-3">Ask Chat</label>
-                <button id="ask-btn" class="py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black">Ask</button>
+                <label for="chat-input" class="p-3">Ask Smurfy</label>
+                <button id="ask-btn" class="py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black">Click Here!</button>
             </section>
+
             <section id="products">
                 <label for="products" class="text-3xl p-2">Products</label>
                 <p id="status-read-out"></p>
@@ -64,7 +68,7 @@
             <section id="location">
                 <label for="location" class="text-3xl p-2">Location</label>
                 <p class="p-2">
-                    666 Terrace St, New Orleans, LA 70121
+                    666 Terrace Ave, New Orleans, LA 70121
                 </p>
             </section>
             <p>Images sourced from wikipedia</p>

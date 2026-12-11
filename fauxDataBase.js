@@ -1,6 +1,7 @@
 import {InventoryItem, InventoryList} from "./inventoryManagment.js";
 
 const storedItems = new InventoryList();
+const reservedItems = new InventoryList();
 
 const monkeyPaw = new InventoryItem("Monkey Paw", 15.50, "a severed monkey paw that grants wishes equal to the number of fingers that are still out stretched. Each wish granted curls the finger closed", "Shelf D Section A","./images/monkeyPaw.jpg");
 storedItems.addToInventory(monkeyPaw);
@@ -31,4 +32,4 @@ storedItems.addToInventory(tempermentalMeatball);
 const theConjuredChest	= new InventoryItem("The Conjured Chest", 47, "19th century chest of drawers said to have caused the death of eighteen people who stored their clothes in it", "Floor Display", "./images/conjurorschest.jpg");
 storedItems.addToInventory(theConjuredChest);
 
-export {storedItems}
+export {storedItems, reservedItems}
