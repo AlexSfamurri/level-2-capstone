@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth scroll-pt-24">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,7 @@
                 <a href="#chat" class="px-4 py-1 rounded-md hover:text-blue-600">Chat</a>
             </nav>
             <!-- add cart here -->
-            <p id="cart-btn" class="flex justify-self-end py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black"></p>
+            <p id="cart-btn" class="flex justify-self-end py-4 my-auto bg-red-400 hover:bg-red-600 rounded-2xl text-black"></p>
         </header>
         <main class="bg-stone-800 text-blue-400">
             <section id="cart-display">
@@ -41,6 +41,13 @@
             </section>
         </main>
         <footer class="bg-olive-800 text-blue-400">
+            <section id="hero">
+                <label for="hero" class="text-3xl p-2">About Us</label>
+                <p class="p-2">
+                    Our doors first opened day one of lockdown during the pandemic and we have been spreading misfortune and curses since then. We are a occult oddities store, priding ourselves in selling cursed items. Some of our customers believe in these curses and other, less fortunate, customers don't believe, at first. 
+                </p>
+            </section>
+
             <section id="hours">
                 <label for="hours" class="text-3xl p-2">Hours</label>
                 <ul class="p-2">
@@ -52,12 +59,14 @@
                     </li>
                 </ul>
             </section>
+
             <section id="location">
                 <label for="location" class="text-3xl p-2">Location</label>
+                <p class="p-2">
+                    666 Terrace St, New Orleans, LA 70121
+                </p>
             </section>
-            <section id="hero">
-                <label for="hero" class="text-3xl p-2">About Us</label>
-            </section>
+            
         </footer>
         <script src="./script.js" type="module" defer></script>
         <script src="./inventoryManagment.js" type="module" defer></script>

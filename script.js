@@ -26,6 +26,10 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     const addToCartBtn = document.createElement("button");
     const hr = document.createElement("hr");
 
+    const div = document.createElement("div");
+
+    const img = document.createElement("img");
+
     addToCartBtn.textContent = "Add to cart";
     //need to make this look better than it does
     const name = item.getName();
@@ -37,7 +41,12 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     listItem.textContent = itemString;
 
     listItem.className = "p-4"
-    addToCartBtn.className = "flex justify-self-end py-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black"
+    const imgSrc = item.getImgSrc();
+    img.src = imgSrc;
+    console.log(imgSrc)
+    img.alt = description;
+
+    addToCartBtn.className = "flex justify-self-end py-4 m-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black";
     addToCartBtn.addEventListener("click",()=>{
         if(storedItems.getFullInventory().inventory[name]){
             cart.push(
@@ -49,7 +58,13 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
         console.log(cart)
         listItem.textContent = ""
         listItem.textContent = `${name}, ${description}, costs $${price}, ${storedItems.getFullInventory().inventory[name]} on hand, located ${location}`;
-        listItem.appendChild(addToCartBtn);
+        
+        div.appendChild(img);
+        div.appendChild(addToCartBtn);
+        // listItem.appendChild(img);
+        
+        // listItem.appendChild(addToCartBtn);
+        listItem.appendChild(div);
         listItem.appendChild(hr);
     });
 

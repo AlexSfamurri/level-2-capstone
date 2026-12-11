@@ -1,9 +1,10 @@
 class InventoryItem{
-    constructor(name="", price=0, description="", location=""){
+    constructor(name="", price=0, description="", location="", imgSrc=""){
         this.name = name;
         this.price = price.toFixed(2);
         this.description = description;
         this.location = location;
+        this.imgSrc =imgSrc;
     }
     getName(){
         return this.name;
@@ -25,6 +26,9 @@ class InventoryItem{
     }
     changeLocation(newLocation){
         this.location = newLocation;
+    }
+    getImgSrc(){
+        return this.imgSrc;
     }
 }
 
