@@ -2,7 +2,7 @@ import {InventoryItem, InventoryList} from "./inventoryManagment.js";
 
 const storedItems = new InventoryList();
 
-const monkeyPaw = new InventoryItem("Monkey Paw", 15.50, "a severed monkey paw that grants wishes equal to the number of fingers that are still out stretched. Each wish granted curls the finger closed", "Shelf D Section A","images/monkeyPaw.jpg");
+const monkeyPaw = new InventoryItem("Monkey Paw", 15.50, "a severed monkey paw that grants wishes equal to the number of fingers that are still out stretched. Each wish granted curls the finger closed", "Shelf D Section A","./images/monkeyPaw.jpg");
 storedItems.addToInventory(monkeyPaw);
 storedItems.addToInventory(monkeyPaw);
 storedItems.addToInventory(monkeyPaw);

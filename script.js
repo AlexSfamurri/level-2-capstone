@@ -28,11 +28,12 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
 
     // const div = document.createElement("div");
 
-    const imgage = document.createElement("img");
+    const img = document.createElement("img");
 
     const imgSrc = item.getImgSrc();
-    imgage.src = imgSrc;
-    console.log(imgSrc)
+    img.src = imgSrc;
+    
+    img.className = "w-48"
     
 
 
@@ -48,7 +49,7 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
 
     listItem.className = "p-4"
     
-    imgage.alt = description;
+    img.alt = description;
 
     addToCartBtn.className = "flex justify-self-end py-4 m-4 bg-red-400 hover:bg-red-600 rounded-2xl text-black";
     addToCartBtn.addEventListener("click",()=>{
@@ -65,7 +66,7 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
         
         // div.appendChild(img);
         // div.appendChild(addToCartBtn);
-        listItem.appendChild(imgage);
+        
         
         listItem.appendChild(addToCartBtn);
         // listItem.appendChild(div);
@@ -73,7 +74,7 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     });
 
 
-
+    listItem.appendChild(img);
     listItem.appendChild(addToCartBtn);
     listItem.appendChild(hr);
     resultList.appendChild(listItem);
