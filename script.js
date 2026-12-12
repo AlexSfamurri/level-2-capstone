@@ -10,6 +10,7 @@ const cartLabel = document.getElementById("cart-label");
 const cartListEl = document.getElementById("cart-list");
 const cartTotal = document.getElementById("order-total");
 const cartConfirmation = document.getElementById("order-confirmation");
+const cartStatus = document.getElementById("cart-status");
 
 const nameSubmitContainer = document.getElementById("rmInput");
 let cart = [];
@@ -22,7 +23,7 @@ const url = "https://proxy-key-548m.onrender.com/chat";
 
 
 storedItems.getFullInventory().listOfItems.forEach(item=>{
-    const listItem = document.createElement("li");
+    const listItem = document.createElement("div");
     const addToCartBtn = document.createElement("button");
     const hr = document.createElement("hr");
 
@@ -47,7 +48,9 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
     const itemString = `${name}, ${description}, costs $${price}, ${count} on hand, located ${location}`;
     listItem.textContent = itemString;
 
-    listItem.className = "p-4"
+// col-auto grid grid-cols-6 gap-4 justify-items-start md:justify-items-center 
+
+    listItem.className = "p-4 "
     
     img.alt = description;
 
@@ -61,7 +64,7 @@ storedItems.getFullInventory().listOfItems.forEach(item=>{
         }
         
         console.log(cart)
-        listItem.textContent = ""
+
         listItem.textContent = `${name}, ${description}, costs $${price}, ${storedItems.getFullInventory().inventory[name]} on hand, located ${location}`;
         
         
@@ -167,13 +170,19 @@ function cartReserved(){
     console.log(cart);
     const nameSubmit = document.getElementById("name-submission");
     // console.log(nameSubmit)
-    
+    if(nameSubmit.value === ""){
+        cartStatus.className = "text-2xl"
+        cartStatus.textContent = "Please provide a name for reserving items";
+        return;
+    }
+    cartStatus.textContent = ""
     cartLabel.textContent = "";
     cartTotal.textContent = "";
     
     while(cartListEl.hasChildNodes()){
         cartListEl.removeChild(cartListEl.firstChild);
     }
+    
     cart.forEach(item=>{
         reservedItems.addToInventory(item);
     });
